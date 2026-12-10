@@ -1,33 +1,44 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1" group-title="CCTV",CCTV1
-http://124.165.251.82:85/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" group-title="CCTV",CCTV2
-http://124.165.251.82:85/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" group-title="CCTV",CCTV3
-http://124.165.251.82:85/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" group-title="CCTV",CCTV4
-http://124.165.251.82:85/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" group-title="CCTV",CCTV5
-http://124.165.251.82:85/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" group-title="CCTV",CCTV6
-http://124.165.251.82:85/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" group-title="CCTV",CCTV7
-http://124.165.251.82:85/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" group-title="CCTV",CCTV8
-http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" group-title="CCTV",CCTV9
-http://124.165.251.82:85/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" group-title="CCTV",CCTV10
-http://124.165.251.82:85/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" group-title="CCTV",CCTV11
-http://124.165.251.82:85/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" group-title="CCTV",CCTV12
-http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" group-title="CCTV",CCTV13
-https://event.pull.hebtv.com/jishi/cp1.m3u8
-#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" group-title="CCTV",CCTV14
-https://event.pull.hebtv.com/jishi/cp2.m3u8
-#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15" group-title="CCTV",CCTV15
-http://124.165.251.82:85/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" group-title="CCTV",CCTV16
-http://204.12.221.218:8181/3m1080p/cctv16.m3u8
+# 2026-12-10 本机实测: 逐源 ffmpeg 拉取30s媒体, 在45s内读完=流畅
+# 除CCTV15外全部通过; CCTV15本机所有候选源均未通过(源方拥塞), 保留下载速度最优者并标注
+#EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1 综合" group-title="CCTV",CCTV1 综合
+https://mursor.ottiptv.cc/mcp/cctv1.m3u8?userid=625559087&sign=7d9b16f05252be3f530aa8db9c1267d2de54167e5dfb71614817ec390d1907119481b05d901fed564df8d685048eefe9c778bd1df9214e74c0d726c53bf84006c678491e6960f5c022483aaa&auth_token=b53cabde7cf057c80eee65d5c77f0978
+# 备用: http://113.90.154.189:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2 财经" group-title="CCTV",CCTV2 财经
+https://mursor.ottiptv.cc/mcp/cctv2.m3u8?userid=625559087&sign=a29185142f88508d68ee80bb93fe297a5aa3c9e679daef344cfaaf67afd1a4c41ccb99d4d568aa992d3ba62a3300750001f5c8d858989c177e5aa494cd2b18cd0fe8b5f95fe86a8d7dba2709&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3 综艺" group-title="CCTV",CCTV3 综艺
+https://mursor.ottiptv.cc/mcp/cctv3.m3u8?userid=625559087&sign=b1cec8a721efcc6f46ad12251de15fb9689efb0def2af79ced630c6b35c8ee953737d324d50066b5527a1a19d3ea51461faf388121e42c3bad65d60e0e96cdfc618758cd6e779fa88d1a4c05&auth_token=b53cabde7cf057c80eee65d5c77f0978
+# 备用: http://153.0.171.163:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4 中文国际" group-title="CCTV",CCTV4 中文国际
+https://mursor.ottiptv.cc/mcp/cctv4.m3u8?userid=625559087&sign=55f081e67e90672656861d8d009b6c10594fc8dd5bb3edd2b4576ceca334439e8f0e5d6cefa52da2be36c5cbccd065f5cd983fee2b6e72c749d4c83fb8d5ff7079b2897c9ecf65346d09f71f&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5 体育" group-title="CCTV",CCTV5 体育
+https://mursor.ottiptv.cc/mcp/cctv5.m3u8?userid=625559087&sign=8c2fb52e51f5209331b5d72d29082cf70e71df764b975f6bdb5c3dac91909ea5dad2e1c7dd755b85ada75c37d5d0e9fc8c7ab3d5b7d1d3afa04bfa83aba5b0139fad1a86ae1b6710261552f8&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6 电影" group-title="CCTV",CCTV6 电影
+https://mursor.ottiptv.cc/mcp/cctv6.m3u8?userid=625559087&sign=7595f640e492952e8e3612507054ade33163aeb1877c89d774986ebb01b50e60142cc747aefdda5135c77b1c8c73bdad0ab9376d91d0adc96642c86eb3a271416d783674f0921364e2cc497e&auth_token=b53cabde7cf057c80eee65d5c77f0978
+# 备用: http://222.223.41.27:8888/hls/6/index.m3u8
+#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7 国防军事" group-title="CCTV",CCTV7 国防军事
+http://113.90.154.189:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8 电视剧" group-title="CCTV",CCTV8 电视剧
+https://mursor.ottiptv.cc/mcp/cctv8.m3u8?userid=625559087&sign=d796b533ff00c3f7d46935843eb0e1dcee664532af3c424af9d92048f4c8476eefcd18f5155de41003fda93c80d7a529b20506d8bfb6e978173842004bd850d416e6d7baf7e2160be16bb3cf&auth_token=b53cabde7cf057c80eee65d5c77f0978
+# 备用: http://113.90.154.189:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9 纪录" group-title="CCTV",CCTV9 纪录
+https://mursor.ottiptv.cc/mcp/cctv9.m3u8?userid=625559087&sign=03f987a80975b9e19bb2de10b2111f9a5bedea660c654b1d8ccd5013fa745c32d93841a9389ae1bb2671d6599f456e662d213e9b0cf6b636beed2d41cbf481bda0509d3b7deb2d2d83a54e93&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10 科教" group-title="CCTV",CCTV10 科教
+http://113.90.154.189:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11 戏曲" group-title="CCTV",CCTV11 戏曲
+https://mursor.ottiptv.cc/mcp/cctv11.m3u8?userid=625559087&sign=75242eb7124581d4e50574d7b481b9f857e810ed9bc78f176b13e399ec361d8e5a43e88df908365172413ac49bbd6c3c1dfa8962e479b6f9d80fa72146dd0c442bc807496c72820307fc535fdd&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12 社会与法" group-title="CCTV",CCTV12 社会与法
+https://mursor.ottiptv.cc/mcp/cctv12.m3u8?userid=625559087&sign=958123f0ad875a1f286938e344f093abeb081c0d95ca7b28d82852f793c203a205118a51da39f4ac3ac3bef30931546913d4773f194695a0b316e3305cc4b32baf9babe5fe6acd70f9146acc85&auth_token=b53cabde7cf057c80eee65d5c77f0978
+# 备用: http://221.7.175.154:8445/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13 新闻" group-title="CCTV",CCTV13 新闻
+https://mursor.ottiptv.cc/mcp/cctv13.m3u8?userid=625559087&sign=6bb3abdb70d6b35b709883217d9d2c077b921d694c13e4e6a0eedd0ba4ffc024d168a620966a625b1b85316a0c49e27656bb0e5f1b0b88274a9f8ad02d056929ab3ecd981931f0f2d6178b6ce7&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14 少儿" group-title="CCTV",CCTV14 少儿
+https://mursor.ottiptv.cc/mcp/cctv14.m3u8?userid=625559087&sign=f043475d911f98614a7647bd0fb56e3a998df836d57b739f650855dcb69ed0c804616a2d5cbc0987bcee0803b15ac89fb63f6ec7737f1150a1b062f4ada769c0c2fd22c1392cf0e4f5c657a70a&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15 音乐" group-title="CCTV" [注:本机流畅度测试未通过,若卡顿请反馈],CCTV15 音乐
+https://mursor.ottiptv.cc/mcp/cctv15.m3u8?userid=625559087&sign=0c60567f23dd476be3e3bbf4866fc75e667aa39e126a8b2376ad5b0a67887c607e0c9e805781bb6417df299052df497a157f78fe90a419f44b3ef0438c24593633b069776c31c66a867c6dbf3b&auth_token=b53cabde7cf057c80eee65d5c77f0978
+
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16 奥林匹克" group-title="CCTV",CCTV16 奥林匹克
+https://mursor.ottiptv.cc/mcp/cctv164k.m3u8?userid=625559087&sign=c6d892216debd6da8011b9c43f4d6eaaed4108a4179b74db2866b7e172783050b9c9d1f1b8b7d06f5d418ce73ea68e339ae7e0459bb21c85de66d1177054999aa70dd604a12514128da09e692284de&auth_token=b53cabde7cf057c80eee65d5c77f0978
+# 备用: https://mursor.ottiptv.cc/mcp/cctv16.m3u8?userid=625559087&sign=6a2648c1df6ca249ecba9915d1c35d6f46d7d54116f01ea24c387398fcdebaf55fda3ef9ee5cd37401052ffd2c21291be4c7ac8942ac843a1aca83323af1882341a4abbf0d9f9152b8d16c136e&auth_token=b53cabde7cf057c80eee65d5c77f0978
+#EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17 农业农村" group-title="CCTV",CCTV17 农业农村
+https://mursor.ottiptv.cc/mcp/cctv17.m3u8?userid=625559087&sign=aa7dcee36bdd96e7882f37dc0b41bd734778b984240d14a41cef40eebf96961216bbe49d935bb1ba2cf566994c25fe5caa9ac4474357a55cf7c719d1b6e48b2dec83d70d89aaeb2d88e48eb09b&auth_token=b53cabde7cf057c80eee65d5c77f0978

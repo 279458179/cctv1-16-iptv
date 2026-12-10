@@ -1,4 +1,4 @@
-# CCTV1-16 IPTV
+# CCTV1-17 IPTV
 
 IPv4 直连订阅地址：
 
@@ -6,30 +6,17 @@ IPv4 直连订阅地址：
 https://raw.githubusercontent.com/279458179/cctv1-16-iptv/main/cctv1-16.m3u
 ```
 
-## 当前主源（2026-12-09 本机电信网络实测）
+## 测试口径（2026-12-10 更新）
 
-全部 16 个频道主源均为国内线路：
+- 候选源来自国内活跃列表仓库（jamsluuuuu/iptv、ANOKO1122/iptv-zb-zy、suxuang/myIPTV、wwb521/live、wxjwolf/zsepg、jk2024988/TV2024）+ 旧版留存源。
+- 两轮测试：
+  1. **下载速度**（`testone.sh`）：m3u8 可达性 + 首个分片下载速率，每频道取前 3 名。
+  2. **流畅度**（`smooth.sh`）：ffmpeg 实际拉取 30s 媒体内容，要求 50s 内完成（即能持续缓冲不卡）。**这是本版本的准入门槛。**
+- 结果：CCTV1-14、16、17 各有一处 45s 内读完的流畅源；多数频道首选为 murson.ottiptv.cc 的 MCP 分发（对大陆电信/联通可达），CCTV7/10 用国内中继 `113.90.154.189:9901`。
+- **CCTV15 例外**：本机所有候选源（MCP + 6 个国内中继）30s 流畅度测试均未通过（源方拥塞，非本机网络问题），保留下载速度最优的 MCP 源，条目内已加注释标记；若你侧实测卡顿，优先试条目下 `# 备用` 注释行。
 
-| 频道 | 主源 | 实测 |
-| --- | --- | --- |
-| CCTV1 ~ CCTV12、CCTV15 | `124.165.251.82:85/tsfile/live/00XX_1.m3u8?key=txiptv&playlive=1&authid=0` | m3u8 直连 200，TTFB 40–50ms；分片下载 230–670 KB/s |
-| CCTV13 | `https://event.pull.hebtv.com/jishi/cp1.m3u8` | HTTPS，TTFB ~170ms；分片 ~13 MB/s |
-| CCTV14 | `https://event.pull.hebtv.com/jishi/cp2.m3u8` | 同上 |
-| CCTV16 | `http://204.12.221.218:8181/3m1080p/cctv16.m3u8` | 302 一跳后 200；分片 ~414 KB/s |
+## 使用说明
 
-## 备用源（同批测速验证过 m3u8 + 分片可下载）
-
-| 频道 | 备用源 |
-| --- | --- |
-| CCTV1 | `http://61.136.172.236:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0`（湖北电信，~530 KB/s）<br>`http://222.169.85.8:9901/tsfile/live/0001_1.m3u8`（吉林电信，~700 KB/s） |
-| CCTV5 | `http://61.136.172.236:9901/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0`（~670 KB/s） |
-| CCTV7 | `http://222.169.85.8:9901/tsfile/live/0007_1.m3u8`（~1.18 MB/s） |
-| CCTV8/10/11/15 | `http://61.136.172.236:9901/tsfile/live/00XX_1.m3u8?key=txiptv&playlive=1&authid=0`（分片 26–86 KB/s，能播但偏慢） |
-| CCTV13 | `http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8`（阿里 CDN，~11 MB/s） |
-| CCTV4 | `http://173.208.212.130:8181/1080p/cctv4.m3u8`、`http://204.12.221.218:8181/3m1080p/cctv4.m3u8`（~430–480 KB/s） |
-
-## 测速与淘汰说明（2026-12-09）
-
-- 判定标准：m3u8 返回 200（或 302 链后 200）且能下载最后一个 .ts 分片（200）。
-- 淘汰：`222.169.85.8` 的 CCTV5 主源（`0116_1` 编号，连接超时）、`207.56.13.146:81` CCTV7（连接失败）、`198.204.228.26` 全组（400/503）、`38.75.136.137`、`47.97.252.137`、`107.150.60.122`、`192.151.150.154` 等境外/不稳定节点。
-- `63.141.230.178:82` 上一版主源：本次实测 302 且部分频道分片 404，降为不推荐。
+- 播放器需支持 m3u8（IINA、VLC、小雅/TVBox 等均可）。
+- 首选源若某时段卡顿，切到同频道 `# 备用` 行。
+- 源为第三方分发，随时可能失效；失效时重新按本目录 `testone.sh` + `smooth.sh` 流程重测。
