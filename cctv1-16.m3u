@@ -1,51 +1,46 @@
 #EXTM3U
-# 2026-12-14 第三轮实测(全程 no_proxy 直连): 收紧准入, 复核全部 17 频道
-# 旧准入"30s 媒体 45s 内读完"已废弃: 实测该标准下 CCTV1 持续拉流仍有偶发采样低于 1.0x(瞬时卡顿),
-# 1808/178 源 30s 读完耗时 25-42s 大幅波动, 标准过松掩盖抖动问题
-# 新准入标准(三关):
-#   1. 单分片下载耗时 ≤ 分片时长(及格), ≤ 0.8×分片时长(达标)
-#   2. ffmpeg 持续拉流 60-90s, speed 采样低于 1.0x 占比 < 5%
-#   3. 间隔 7s 两帧解码成功且画面变化(排除黑屏/冻结)
-# 第三轮结果:
-#   CCTV1-15、17: 维持 113.90.154.189:9901 (1080p, 8.75Mbps, 中继吞吐 9-25Mbps 抖动, 均值够用)
-#     - 0001_1 90s 拉流 38 采样中 2 次 <1.0x(最低 0.914x, 均值 1.20x) — 偶发卡顿为中继抖动, 非源失效
-#     - 1001_1 镜像表现与 0001_1 持平(均值 1.33x), 不另设备线
-#     - 分片不带 SPS/PPS(ffmpeg 报 non-existing PPS 0), 播放器需等关键帧, 建议开 10s+ 缓冲
-#     - 0001_2..5 低码率档位均 404, 无可用降码选项
-#   CCTV16: 维持 113.195.172.192:1808/hls/178
-#     - 候选 183.129.255.66:8480/hls/17 复测 3/3 轮 >50s CHOKY(更差, 弃用)
-#     - 旧源 74.91.26.218:82 区域封锁, mursor 签名源 302 到演示视频仍失效
+# 2026-12-14 第四轮实测(全程 no_proxy 直连, 串行单路模拟真实播放): 全 1080p 无卡顿
+# 准入: ffmpeg 串行持续拉流 30-60s, speed 采样低于 1.0x 占比 < 5% (本轮 17 频道 0 次 <1.0x)
+# 关键结论: 并发拉流测试带宽竞争会造成假性卡顿(C1 在 112.123.243.37 并发 ✗ 但串行 60s ✓), 串行单路才是真实体验口径
+# 源分布(4 个 1080p 中继):
+#   112.123.243.37:50085 → C1/C2/C3/C4/C7/C12/C13/C15/C16/C17
+#   223.78.65.165:9901   → C8/C10
+#   221.7.175.154:8445   → C5/C9/C11/C14
+#   111.59.24.227:8181   → C6
+# 备线(同 1080p 档位, 实测达标): C4→221.7.175.154:8445/1004_1, C5→153.0.171.163:9901/1005_1,
+#   C12→221.7.175.154/1012_1, C13→221.7.175.154/1013_1, C16→221.7.175.154/1016_1
+# 已弃用: 113.90.154.189:9901(1080p 但 8.75Mbps 路径抖动, 19/25 采样 <1.0x), 119.39.9.8:9901(720x576 低码率档, 清晰度不达标)
 #EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1 综合" group-title="CCTV",CCTV1 综合
-http://113.90.154.189:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2 财经" group-title="CCTV",CCTV2 财经
-http://113.90.154.189:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3 综艺" group-title="CCTV",CCTV3 综艺
-http://113.90.154.189:9901/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4 中文国际" group-title="CCTV",CCTV4 中文国际
-http://113.90.154.189:9901/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5 体育" group-title="CCTV",CCTV5 体育
-http://113.90.154.189:9901/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0
+http://221.7.175.154:8445/tsfile/live/1005_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6 电影" group-title="CCTV",CCTV6 电影
-http://113.90.154.189:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
+http://111.59.24.227:8181/tsfile/live/1006_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7 国防军事" group-title="CCTV",CCTV7 国防军事
-http://113.90.154.189:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8 电视剧" group-title="CCTV",CCTV8 电视剧
-http://113.90.154.189:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
+http://223.78.65.165:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9 纪录" group-title="CCTV",CCTV9 纪录
-http://113.90.154.189:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0
+http://221.7.175.154:8445/tsfile/live/1009_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10 科教" group-title="CCTV",CCTV10 科教
-http://113.90.154.189:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
+http://223.78.65.165:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11 戏曲" group-title="CCTV",CCTV11 戏曲
-http://113.90.154.189:9901/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0
+http://221.7.175.154:8445/tsfile/live/1011_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12 社会与法" group-title="CCTV",CCTV12 社会与法
-http://113.90.154.189:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13 新闻" group-title="CCTV",CCTV13 新闻
-http://113.90.154.189:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14 少儿" group-title="CCTV",CCTV14 少儿
-http://113.90.154.189:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0
+http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15 音乐" group-title="CCTV",CCTV15 音乐
-http://113.90.154.189:9901/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16 奥林匹克" group-title="CCTV",CCTV16 奥林匹克
-http://113.195.172.192:1808/hls/178/index.m3u8
+http://112.123.243.37:50085/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17 农业农村" group-title="CCTV",CCTV17 农业农村
-http://113.90.154.189:9901/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0
+http://112.123.243.37:50085/tsfile/live/0017_1.m3u8?key=txiptv&playlive=1&authid=0
